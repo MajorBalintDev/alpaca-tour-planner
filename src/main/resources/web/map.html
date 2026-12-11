@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alpaka Planner – Térkép</title>
+
+    <link rel="stylesheet" href="http://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        html, body, #map {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        #debug {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255,255,255,0.85);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="map"></div>
+<div id="debug">Betöltés...</div>
+
+<script src="http://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    let map;
+    let markers = [];
+    let hotelMarkers = [];
+
+    // 🔥 Polyline külön rétegben — ezt NEM törlik a markerek!
+    let routeLayer;
+
+    let routeLine = null;
+
+    const CENTER_HU = [47.1625, 19.5033];
+
+    function initMap() {
+
+        map = L.map('map', {
+            center: CENTER_HU,
+            zoom: 7,
+            zoomAnimation: false,
+            fadeAnimation: false,
+            markerZoomAnimation: false
+        });
+
+        const key = "__MAPTILER_KEY__";
+
+        L.tileLayer(
+            `https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${key}`,
+            {
+                maxZoom: 19,
+                tileSize: 512,
+                zoomOffset: -1,
+                crossOrigin: false
+            }
+        ).addTo(map);
+
+        // 🔥 Polyline layer inicializálás
+        routeLayer = L.layerGroup();
+
+        document.getElementById("debug").innerText = "✓ Map betöltve";
+    }
+
+    document.addEventListener("DOMContentLoaded", initMap);
+
+
+    // ─────────────────────────────────────────────
+    // POLYLINE – Görbe útvonal (külön layer!)
+    // ─────────────────────────────────────────────
+    window.drawRoutePath = function(points) {
+
+        if (!map || !points || points.length < 2) return;
+
+        // Csak polyline réteget töröljük → MARKEREK MARADNAK
+        routeLayer.clearLayers();
+
+        routeLine = L.polyline(points, {
+            color: "#ff0000",
+            weight: 5
+        }).addTo(routeLayer);
+
+        routeLayer.addTo(map);
+        if (routeLine) routeLine.bringToFront();
+        map.fitBounds(routeLine.getBounds());
+    };
+
+
+    // ─────────────────────────────────────────────
+    // MARKER rajzolás — polyline érintetlen!
+    // ─────────────────────────────────────────────
+    window.drawMultiRoute = function(points) {
+        if (!map || !points || points.length === 0) return;
+
+        // Csak MARKEREK törlése → polyline NEM tűnik el!
+        markers.forEach(m => map.removeLayer(m));
+        markers = [];
+
+        const labels = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        markers = points.map((p, i) => {
+
+            const icon = L.divIcon({
+                className: "route-marker",
+                html: `<div style="
+                    background:#e74c3c;
+                    color:#fff;
+                    width:26px;
+                    height:26px;
+                    border-radius:50%;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-weight:bold;
+                    box-shadow:0 0 5px rgba(0,0,0,0.35);
+                ">${labels[i] || "?"}</div>`,
+                iconSize: [26, 26],
+                iconAnchor: [13, 13]
+            });
+
+            return L.marker([p.lat, p.lng], { icon }).addTo(map);
+        });
+
+        document.getElementById("debug").innerText =
+            `✓ ${points.length} marker kirajzolva`;
+    };
+
+
+    // ─────────────────────────────────────────────
+    // HOTEL MARKER
+    // ─────────────────────────────────────────────
+    window.addHotelMarker = function(lat, lng) {
+
+        const icon = L.divIcon({
+            className: "hotel-marker",
+            html: `<div style="
+                background:#1E90FF;
+                color:white;
+                width:22px;
+                height:22px;
+                border-radius:50%;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-weight:bold;
+                box-shadow:0 0 5px rgba(0,0,0,0.35);
+            ">H</div>`,
+            iconSize: [22, 22],
+            iconAnchor: [11, 11]
+        });
+
+        const m = L.marker([lat, lng], { icon }).addTo(map);
+        hotelMarkers.push(m);
+    };
+
+    window.clearHotelMarkers = function() {
+        hotelMarkers.forEach(m => map.removeLayer(m));
+        hotelMarkers = [];
+    };
+
+
+    // ─────────────────────────────────────────────
+    // TELJES CLEAR — mindent töröl, de külön layer miatt működik
+    // ─────────────────────────────────────────────
+    window.clearRoute = function() {
+
+        // Polyline törlés
+        routeLayer.clearLayers();
+
+        // Marker törlés
+        markers.forEach(m => map.removeLayer(m));
+        markers = [];
+
+        // Hotel marker törlés
+        hotelMarkers.forEach(m => map.removeLayer(m));
+        hotelMarkers = [];
+
+        map.setView(CENTER_HU, 7);
+        document.getElementById("debug").innerText = "🧹 Térkép törölve";
+    };
+
+    window.resetView = function() {
+        map.setView(CENTER_HU, 7);
+    };
+</script>
+</body>
+</html>

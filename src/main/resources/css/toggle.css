@@ -1,0 +1,42 @@
+/* ---------- TOGGLE BASE ---------- */
+.toggle-button {
+    -fx-background-color: #ccc;
+    -fx-padding: 0 0 0 0;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+    -fx-min-width: 48;
+    -fx-max-width: 48;
+    -fx-min-height: 24;
+    -fx-max-height: 24;
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: GRAPHIC_ONLY;
+    -fx-position-shape: true;
+    -fx-shape: "M 0 12 Q 0 0 12 0 L 36 0 Q 48 0 48 12 L 48 12 Q 48 24 36 24 L 12 24 Q 0 24 0 12 Z";
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0.3, 0, 2);
+}
+
+/* ---------- THUMB (KEREK GOMB) ---------- */
+.thumb {
+    -fx-background-color: white;
+    -fx-background-radius: 50;
+    -fx-min-width: 20;
+    -fx-min-height: 20;
+    -fx-translate-x: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0.3, 0, 1);
+    -fx-transition: all 150ms ease-in-out;
+}
+
+/* ---------- "ON" állapot (selected) ---------- */
+.toggle-button:selected {
+    -fx-background-color: #4CAF50;
+}
+
+.toggle-button:selected .thumb {
+    -fx-translate-x: 26;   /* Smooth animált eltolás */
+}
+
+/* ---------- ANIMÁCIÓK ---------- */
+.toggle-button,
+.thumb {
+    -fx-transition: all 180ms ease-in-out;
+}

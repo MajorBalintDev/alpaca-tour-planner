@@ -1,0 +1,46 @@
+# Maven build output
+target/
+
+# IDE metadata
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Local databases and runtime data
+*.mv.db
+*.trace.db
+*.lock.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/secrets.properties
+**/credentials.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Generated installers and bundled runtimes
+installer_build/
+runtime/
+out/
+dist/
+*.jar
+*.exe
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

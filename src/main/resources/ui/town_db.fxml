@@ -1,0 +1,48 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.pannon.controller.TownDbController">
+
+    <!-- FELSŐ KERESŐ SÁV -->
+    <top>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Keresés:"/>
+            <TextField fx:id="searchField" promptText="Település" prefWidth="200"/>
+            <Button text="Keresés" onAction="#onSearch"/>
+        </HBox>
+    </top>
+
+    <!-- TÁBLA -->
+    <center>
+        <TableView fx:id="table" prefWidth="600">
+            <columns>
+                <TableColumn text="Név" fx:id="nameCol" prefWidth="180"/>
+                <TableColumn text="Latitude" fx:id="latCol" prefWidth="120"/>
+                <TableColumn text="Longitude" fx:id="lngCol" prefWidth="120"/>
+                <TableColumn text="Alpakák" fx:id="alpacaCol" prefWidth="80"/>
+                <TableColumn text="+" fx:id="addCol" prefWidth="40"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- ALSÓ GOMBOK -->
+    <bottom>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Button text="Új település" onAction="#onAddTown"/>
+            <Button text="Módosítás" onAction="#onModifyTown"/>
+            <Button text="Törlés" onAction="#onDeleteTown"/>
+            <Label fx:id="statusLabel"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

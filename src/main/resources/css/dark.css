@@ -1,0 +1,77 @@
+/* ─────────────── DARK MODE ─────────────── */
+
+.root {
+    -fx-base: #2b2b2b;
+    -fx-background-color: #2b2b2b;
+    -fx-text-fill: #dddddd;
+}
+
+.label {
+    -fx-text-fill: #eeeeee;
+}
+
+.text-field {
+    -fx-background-color: #3c3c3c;
+    -fx-text-fill: #ffffff;
+    -fx-border-radius: 7px;
+}
+
+.text-field:focused {
+    -fx-background-color: #5c5c5c;      /* fókuszban fehér */
+    -fx-border-color: #66aaff;          /* kék fókusz keret */
+    -fx-border-width: 1.2;
+
+}
+
+.button {
+    -fx-background-color: #444;
+    -fx-text-fill: #ffffff;
+}
+
+.check-box {
+    -fx-text-fill: #ffffff;
+}
+
+.placeholder-icon { -fx-text-fill: #bbbbbb; }
+.placeholder-text { -fx-text-fill: #cccccc; }
+
+
+/* ─────────────── DARK MODE TABLE ─────────────── */
+
+.table-view {
+    -fx-background-color: #2b2b2b;
+}
+
+/* sorok */
+.table-row-cell {
+    -fx-background-color: #3a3a3a;
+    -fx-table-cell-border-color: #444;
+}
+
+/* csíkozás */
+.table-row-cell:odd {
+    -fx-background-color: #333333;
+}
+
+/* cellák → mindig szürkék */
+.table-cell {
+    -fx-text-fill: #d0d0d0;
+}
+
+/* kijelölt sor */
+.table-row-cell:selected {
+    -fx-background-color: #5a5a5a;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+/* fejléc */
+.table-view .column-header-background {
+    -fx-background-color: #444444;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #e8e8e8;
+}

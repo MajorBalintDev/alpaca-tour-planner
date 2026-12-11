@@ -1,0 +1,42 @@
+package org.pannon.util;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class PolylineDecoder {
+
+    public static List<double[]> decode(String polyline) {
+        List<double[]> path = new ArrayList<>();
+
+        int index = 0, len = polyline.length();
+        int lat = 0, lng = 0;
+
+        while (index < len) {
+            int b, shift = 0, result = 0;
+
+            do {
+                b = polyline.charAt(index++) - 63;
+                result |= (b & 31) << shift;
+                shift += 5;
+            } while (b >= 32);
+
+            int dlat = ((result & 1) != 0 ? ~(result >> 1) : (result >> 1));
+            lat += dlat;
+
+            shift = 0;
+            result = 0;
+            do {
+                b = polyline.charAt(index++) - 63;
+                result |= (b & 31) << shift;
+                shift += 5;
+            } while (b >= 32);
+
+            int dlng = ((result & 1) != 0 ? ~(result >> 1) : (result >> 1));
+            lng += dlng;
+
+            path.add(new double[]{lat / 1e5, lng / 1e5});
+        }
+
+        return path;
+    }
+}

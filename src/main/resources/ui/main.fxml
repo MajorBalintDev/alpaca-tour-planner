@@ -1,0 +1,125 @@
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.web.WebView?>
+
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.image.ImageView?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.pannon.controller.MainController">
+
+    <top>
+        <VBox spacing="8">
+
+            <ToolBar>
+                <ChoiceBox fx:id="modeChoice"/>
+                <Button text="Útvonal számítás" onAction="#onPlan"/>
+                <Button text="Új terv" onAction="#onNewPlan"/>
+                <Label fx:id="summaryLabel"/>
+                <Button text="Adatbázis kezelő" onAction="#openDbWindow"/>
+
+                <!-- Spacer (mindet jobbra tolja) -->
+                <Pane HBox.hgrow="ALWAYS" />
+
+                <Button fx:id="exitButton"
+                         onAction="#onExit"
+                         style="-fx-background-color: transparent;">
+                    <graphic>
+                        <ImageView fx:id="exitIcon"
+                                   fitWidth="28"
+                                   fitHeight="28"
+                                   preserveRatio="true"/>
+                    </graphic>
+                </Button>
+
+
+                <!-- Key beállítások gomb -->
+                <Button fx:id="settingsButton"
+                        onAction="#openSettings"
+                        style="-fx-background-color: transparent;">
+                    <graphic>
+                        <Label text="🔑" style="-fx-font-size: 19px;"/>
+                    </graphic>
+                </Button>
+
+                <!-- Toggle + félhold ikon -->
+                <HBox spacing="6" alignment="CENTER_RIGHT">
+                    <ToggleButton fx:id="darkModeSwitch" onAction="#toggleDarkMode"/>
+                    <Label fx:id="moonIcon" text="🌙" style="-fx-font-size: 16px;"/>
+                </HBox>
+            </ToolBar>
+
+
+            <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-padding: 5;">
+                <Label text="Kiinduló település:" styleClass="form-label"/>
+
+                <StackPane>
+                    <TextField fx:id="startTownField"
+                               prefWidth="220"
+                               style="-fx-font-size: 13px;"/>
+                    <Label fx:id="startTownGhostLabel"
+                           mouseTransparent="true"
+                           visible="false"
+                           style="-fx-text-fill: #bbbbbb; -fx-padding: 4 0 0 5;"/>
+                </StackPane>
+
+                <Label text="Település:" styleClass="form-label"/>
+                <TextField fx:id="townNameField" prefWidth="160"/>
+                <Button text="Hozzáadás az útvonalhoz" onAction="#onAddTownToRoute"/>
+                <Label fx:id="addStatusLabel"/>
+                <CheckBox fx:id="roundTripCheck" selected="true" text="Körút tervezés"/>
+            </HBox>
+
+        </VBox>
+    </top>
+
+
+    <center>
+        <AnchorPane>
+            <SplitPane fx:id="mainSplit"
+                       dividerPositions="0.25, 0.55"
+                       AnchorPane.topAnchor="0"
+                       AnchorPane.bottomAnchor="0"
+                       AnchorPane.leftAnchor="0"
+                       AnchorPane.rightAnchor="0">
+
+                <VBox spacing="8" VBox.vgrow="ALWAYS">
+                    <Label text="Aktuális útvonal települései"/>
+                    <TableView fx:id="townTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn text="Település" fx:id="colTownName" prefWidth="150"/>
+                            <!--<TableColumn text="Lat" fx:id="colLat" prefWidth="80"/>
+                            <TableColumn text="Lng" fx:id="colLng" prefWidth="80"/>-->
+                            <TableColumn text="Alpakák" fx:id="colAlpaca" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="8" VBox.vgrow="ALWAYS">
+                    <Label text="Napi bontás"/>
+                    <TableView fx:id="planTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn text="Nap" fx:id="dayCol" prefWidth="60"/>
+                            <TableColumn text="Települések" fx:id="townsCol" prefWidth="180"/>
+                            <TableColumn text="Vezetés" fx:id="driveCol" prefWidth="80"/>
+                            <TableColumn text="Munka" fx:id="workCol" prefWidth="80"/>
+                            <TableColumn text="Hőmérséklet (°C)" fx:id="tempCol" prefWidth="120"/>
+                            <TableColumn text="Eső (mm)" fx:id="rainCol" prefWidth="90"/>
+                            <TableColumn text="Esély (%)" fx:id="rainChanceCol" prefWidth="90"/>
+                            <TableColumn text="Égbolt" fx:id="weatherIconCol" prefWidth="70"/>
+                            <TableColumn text="Szállás" fx:id="hotelCol" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <WebView fx:id="mapView"/>
+            </SplitPane>
+        </AnchorPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.pannon.controller.SettingsController"
+      >
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="API kulcsok kezelése" style="-fx-font-size: 18px;" />
+
+    <GridPane hgap="10" vgap="10">
+
+        <Label text="Jelszó:" GridPane.rowIndex="0" />
+        <PasswordField fx:id="passwordField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+        <Label text="Google API key:" GridPane.rowIndex="1" />
+        <TextField fx:id="googleField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+        <Label text="MapTiler API key:" GridPane.rowIndex="2" />
+        <TextField fx:id="maptilerField" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+        <Label text="OpenRouteService API key:" GridPane.rowIndex="3" />
+        <TextField fx:id="orsField" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+    </GridPane>
+
+    <HBox spacing="10" VBox.vgrow="NEVER">
+        <padding>
+            <Insets top="15" />
+        </padding>
+        <Button text="Mentés" onAction="#onSave"/>
+        <Button text="Betöltés" onAction="#onLoad"/>
+        <Button text="Kulcsok megjelenítése" onAction="#onShowKeys"/>
+        <Button text="Kulcsok és jelszó törlése" onAction="#onForgot"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" style="-fx-text-fill: red;" />
+
+</VBox>
